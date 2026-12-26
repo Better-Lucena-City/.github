@@ -6,7 +6,7 @@
 
 BetterLucenaCity is a community-driven platform that makes Lucena City's government information and public services more accessible, transparent, and easy to navigate.
 
-Non-partisan. Facts-first. Built in the spirit of *bayanihan*.
+Non-partisan. Facts-first. Built in the spirit of _bayanihan_.
 
 ## Table of Contents
 
@@ -22,8 +22,8 @@ Non-partisan. Facts-first. Built in the spirit of *bayanihan*.
 - [License](#license)
 
 ## Logo Development
+
 [The Logo is developed with figma](https://www.figma.com/design/Y3hn9jY0V5M7VaGOIE3QWO/Better-Lucena-City-Logo?node-id=0-1&m=dev&t=ztF4642Hx8EHXm4b-1)
- 
 
 ## Features
 
@@ -60,20 +60,20 @@ The application uses Supabase (PostgreSQL) to store contributor profiles. The sc
 
 ### `users` table
 
-| Column | Type | Constraints / Notes |
-|--------|------|---------------------|
-| `id` | `uuid` | Primary key, FK → `auth.users(id)` ON DELETE CASCADE |
-| `email` | `varchar` | Unique, NOT NULL |
-| `first_name` | `varchar` | — |
-| `last_name` | `varchar` | — |
-| `username` | `varchar` | Unique, NOT NULL |
-| `avatar_url` | `text` | — |
-| `user_type` | `user_type` (enum) | Nullable until role requested |
-| `approved` | `boolean` | Default `false` — pending until Maintainer/Head Maintainer approves |
-| `restricted` | `boolean` | Default `false` — when `true`, `CheckPermission()` denies all permissions |
-| `show_contributor` | `boolean` | Default `false` — opt-in to public `/contributors` listing |
-| `show_picture` | `boolean` | Default `false` — opt-in to show avatar publicly |
-| `date_added` | `timestamptz` | Default `now()` |
+| Column             | Type               | Constraints / Notes                                                       |
+| ------------------ | ------------------ | ------------------------------------------------------------------------- |
+| `id`               | `uuid`             | Primary key, FK → `auth.users(id)` ON DELETE CASCADE                      |
+| `email`            | `varchar`          | Unique, NOT NULL                                                          |
+| `first_name`       | `varchar`          | —                                                                         |
+| `last_name`        | `varchar`          | —                                                                         |
+| `username`         | `varchar`          | Unique, NOT NULL                                                          |
+| `avatar_url`       | `text`             | —                                                                         |
+| `user_type`        | `user_type` (enum) | Nullable until role requested                                             |
+| `approved`         | `boolean`          | Default `false` — pending until Maintainer/Head Maintainer approves       |
+| `restricted`       | `boolean`          | Default `false` — when `true`, `CheckPermission()` denies all permissions |
+| `show_contributor` | `boolean`          | Default `false` — opt-in to public `/contributors` listing                |
+| `show_picture`     | `boolean`          | Default `false` — opt-in to show avatar publicly                          |
+| `date_added`       | `timestamptz`      | Default `now()`                                                           |
 
 ### `user_type` enum
 
@@ -160,26 +160,26 @@ erDiagram
 
 - **Application-level permission** (`src/lib/roles.ts:CheckPermission`): denies if `restricted = true` or `approved != true`, then maps `user_type` to permissions:
 
-  | user_type | permissions |
-  |-----------|-------------|
-  | Head Maintainer | `ALL` |
-  | Maintainer | `maintainer`, `contribute`, `discussion`, `report` |
-  | Data Collaborator | `contribute`, `discussion`, `report` |
-  | Data Validator | `discussion`, `report`, `validate` |
-  | Tester | `contribute`, `discussion`, `report`, `validate` |
+  | user_type         | permissions                                        |
+  | ----------------- | -------------------------------------------------- |
+  | Head Maintainer   | `ALL`                                              |
+  | Maintainer        | `maintainer`, `contribute`, `discussion`, `report` |
+  | Data Collaborator | `contribute`, `discussion`, `report`               |
+  | Data Validator    | `discussion`, `report`, `validate`                 |
+  | Tester            | `contribute`, `discussion`, `report`, `validate`   |
 
 ### User Management Policy (Admin vs Maintainer)
 
-| Capability | Head Maintainer (`/admin`) | Maintainer (`/maintainer`) |
-|------------|----------------------------|----------------------------|
-| View pending | ✅ via `/api/admin/pending` + `/admin` | ✅ via same |
-| Search users (email/username) | ✅ `GET /api/admin/users?q=` | ✅ `GET /api/maintainer/users?q=` (Head Maintainers hidden) |
-| Restrict user | ✅ `POST /api/admin/restrict` with confirm modal | ✅ `POST /api/maintainer/restrict` (only `restricted:true`) with confirm modal |
-| Unrestrict user | ✅ `POST /api/admin/restrict` (`restricted:false`) | ❌ blocked — 403, message “Contact a Head Maintainer” |
-| Change role (Tester→Maintainer etc.) | ✅ `POST /api/admin/change-role` — allowed `Maintainer`, `Data Collaborator`, `Data Validator`, `Tester` (Head Maintainer protected) with UI dropdown | ❌ no UI |
-| Restrict Head Maintainer | ✅ allowed (with caution) | ❌ blocked by API + DB trigger |
-| Self-restrict / self-role-change | ❌ blocked | ❌ blocked |
-| Verification | Modal with target card + amber warning + Cancel/Confirm, re-checked server-side + DB trigger | Same |
+| Capability                           | Head Maintainer (`/admin`)                                                                                                                            | Maintainer (`/maintainer`)                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| View pending                         | ✅ via `/api/admin/pending` + `/admin`                                                                                                                | ✅ via same                                                                    |
+| Search users (email/username)        | ✅ `GET /api/admin/users?q=`                                                                                                                          | ✅ `GET /api/maintainer/users?q=` (Head Maintainers hidden)                    |
+| Restrict user                        | ✅ `POST /api/admin/restrict` with confirm modal                                                                                                      | ✅ `POST /api/maintainer/restrict` (only `restricted:true`) with confirm modal |
+| Unrestrict user                      | ✅ `POST /api/admin/restrict` (`restricted:false`)                                                                                                    | ❌ blocked — 403, message “Contact a Head Maintainer”                          |
+| Change role (Tester→Maintainer etc.) | ✅ `POST /api/admin/change-role` — allowed `Maintainer`, `Data Collaborator`, `Data Validator`, `Tester` (Head Maintainer protected) with UI dropdown | ❌ no UI                                                                       |
+| Restrict Head Maintainer             | ✅ allowed (with caution)                                                                                                                             | ❌ blocked by API + DB trigger                                                 |
+| Self-restrict / self-role-change     | ❌ blocked                                                                                                                                            | ❌ blocked                                                                     |
+| Verification                         | Modal with target card + amber warning + Cancel/Confirm, re-checked server-side + DB trigger                                                          | Same                                                                           |
 
 ### Navigation Structure
 
@@ -211,13 +211,13 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
-| Variable | Scope | Purpose |
-|----------|-------|---------|
-| `NEXT_SUPABASE_PROJECT_URL` | Server | Supabase project URL for server-side client |
-| `NEXT_SUPABASE_PASSWORD` | Server | Database / service role password for server-side access |
-| `NEXT_SUPABASE_PUBLISHABLE_KEY` | Server | Supabase publishable key for server-side client |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public | Supabase project URL exposed to the browser |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase anon key exposed to the browser (safe by RLS) |
+| Variable                        | Scope  | Purpose                                                 |
+| ------------------------------- | ------ | ------------------------------------------------------- |
+| `NEXT_SUPABASE_PROJECT_URL`     | Server | Supabase project URL for server-side client             |
+| `NEXT_SUPABASE_PASSWORD`        | Server | Database / service role password for server-side access |
+| `NEXT_SUPABASE_PUBLISHABLE_KEY` | Server | Supabase publishable key for server-side client         |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Public | Supabase project URL exposed to the browser             |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase anon key exposed to the browser (safe by RLS)  |
 
 > **Note:** The `NEXT_PUBLIC_*` values are embedded in the client bundle and must remain safe to expose. Keep all data protected with Row Level Security (RLS) — see [Database Schema](#database-schema).
 
@@ -302,30 +302,30 @@ npm run gh-test # eslint + next build (run before pushing)
 
 External data is proxied through our own route handlers with attribution included:
 
-| Feed | Source |
-|------|--------|
-| Weather | Open-Meteo |
-| Earthquakes | earthquakeapi.forestparty223 |
+| Feed                    | Source                                  |
+| ----------------------- | --------------------------------------- |
+| Weather                 | Open-Meteo                              |
+| Earthquakes             | earthquakeapi.forestparty223            |
 | Infrastructure projects | DPWH Infrastructure Transparency Portal |
 
 Official service details, hotline numbers, and records are verified before publishing. Placeholders are clearly marked when verified values are unavailable — never invent government data.
 
 ## Contributing
 
-Salamat sa pag-contribute! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started, our code style rules, and data accuracy guidelines.
+Salamat sa pag-contribute! See [CONTRIBUTING.md](../CONTRIBUTING.md) for how to get started, our code style rules, and data accuracy guidelines.
 
 > **Beyond code:** This project lives on trustworthy public information. You can contribute by **gathering, verifying, validating, and sharing** data — no coding needed. Anyone is welcome to submit a report via [`/contribute`](/contribute) **as long as it is valid, from a reliable source, and includes supporting documents** (link, PDF, photo, or reference no.) whenever possible.
 
-- **Data & transparency reports** — submit via the private in-app `/contribute` form (sign-in required) — **do not use GitHub Issues** for data. See [CONTRIBUTING.md — Contributing Data & Reports](CONTRIBUTING.md#contributing-data--reports-no-code-needed).
+- **Data & transparency reports** — submit via the private in-app `/contribute` form (sign-in required) — **do not use GitHub Issues** for data. See [CONTRIBUTING.md — Contributing Data & Reports](../CONTRIBUTING.md#contributing-data--reports-no-code-needed).
 - **Corrections & large datasets → private 3-way discussion on the website (not GitHub)** — these submissions open a private thread between the **Source** (you), the **Data Validator**, and the **Head Maintainer** (admin) where questions, supporting documents, and the final decision stay contained. Kept off GitHub Issues to protect contributor privacy and mental health.
 - **Want to do more? Register for a role** — after signing in you may request to become a **Data Collaborator** (regular data gatherer) or **Data Validator** (reviews submissions before publication). **Both roles are strictly non-partisan** — collaborators and validators must gather/approve all verifiable public-interest data equally, no cherry-picking to favor or oppose any political party; validators additionally require research knowledge to prevent false information. See [CONTRIBUTING.md — Data Validator requirements](CONTRIBUTING.md#create-an-account--data-gathering--validator-roles).
 - **Privacy — username & email:** contributors are shown publicly by **username only** on [`/contributors`](../../contributors) (opt-in/out to give credit). Email is never displayed and is used **only for system notifications via the Head Maintainer’s account** — validators never email you directly.
 - Report **code bugs** via [Issues](../../issues) — for **data inaccuracies**, use the private [`/contribute`](../../contribute) form (with sources + supporting documents) so the discussion stays between you, the Validator, and the Head Maintainer for privacy
-- Harassed by another contributor? See [Code of Conduct](CODE_OF_CONDUCT.md) and report privately via [`/report`](../../report) with screenshot/proof — we follow **RA 11313 (Anti-Bastos Law)**, investigate without bias before judging, and sanctions range to ban/disqualification (records may be used as legal evidence with consent)
-- Please review our [Code of Conduct](CODE_OF_CONDUCT.md)
-- Security vulnerabilities: see [SECURITY.md](SECURITY.md) — do not open public issues for them
-- Discussion Board: To welcome all contributors, please read this [Discussion](https://github.com/RyannKim327/BetterLucenaCity/discussions/19) for more details.
+- Harassed by another contributor? See [Code of Conduct](../CODE_OF_CONDUCT.md) and report privately via [`/report`](../../report) with screenshot/proof — we follow **RA 11313 (Anti-Bastos Law)**, investigate without bias before judging, and sanctions range to ban/disqualification (records may be used as legal evidence with consent)
+- Please review our [Code of Conduct](../CODE_OF_CONDUCT.md)
+- Security vulnerabilities: see [SECURITY.md](../SECURITY.md) — do not open public issues for them
+- Discussion Board: To welcome all contributors, please read this [Discussion](https://github.com/Better-Lucena-City/BetterLucenaCity/discussions/19) for more details.
 
 ## License
 
-Distributed under the [MIT License](LICENSE.md).
+Distributed under the [MIT License](../LICENSE.md).
