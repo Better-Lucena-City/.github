@@ -126,8 +126,16 @@ Maintainers assign roles via the `user_type` enum (`Data Collaborator`, `Data Va
 ### Privacy & Public Credit — Username and Email
 
 - **We use `username` for privacy.** Inside the app and in any public credit, you are identified by your chosen `username` (from `users.username`), not your legal name. This limits exposure while still letting the community give credit.
-- **Public credit is opt-in/opt-out.** When your contribution is validated and published, you may choose whether your `username` appears publicly on **`/contributors`** to acknowledge those who help maintain the platform. If you prefer not to be listed, you can remain private — your contribution still counts, but only the Head Maintainer and assigned Validator see your identity in the private thread. You can change this preference from your profile.
+- **Public credit is opt-in/opt-out.** When your contribution is validated and published, you may choose whether your `username` appears publicly on **`/contributors`** to acknowledge those who help maintain the platform. If you prefer not to be listed, you can remain private — your contribution still counts, and only the Head Maintainer and assigned Validator can access the private thread (with masked identifiers; see below). You can change this preference from your profile.
 - **Email is never public.** The email you sign in with is **not displayed anywhere** (not on `/contributors`, not in threads, not to validators). It is used **only to send system notifications** about your submissions (e.g., “received,” “needs more documents,” “published”) **via the Head Maintainer’s email account**. As of now, only the Head Maintainer’s account sends these notifications — **validators do not email contributors directly**; all validator-to-source communication stays in the private on-website discussion. No marketing or unrelated emails are sent.
+
+### Data Privacy Act (RA 10173) — Identity Protection
+
+We follow the **Data Privacy Act of 2012 (Republic Act No. 10173)** and make sure contributor identities are protected:
+
+- **User identities are hidden from the public.** Legal names, emails, and full user IDs are never shown publicly; public credit uses your chosen `username` only, and only if you opt in.
+- **Discussions use only the first digits of the ID.** Even in private contribution and correction discussions, users are referenced by username and the **first digits of their ID** (partially masked) — never the complete ID or other identifying details.
+- **Full identity is administrator-only.** Complete identity and ID records are visible **only to project administrators** for protection, moderation, and regulatory/compliance purposes. Access is enforced through Row Level Security (RLS), database triggers, and application-level permission checks, and is never used for public display.
 
 ### Reporting Harassment — RA 11313 (Anti-Bastos Law) via `/report`
 
