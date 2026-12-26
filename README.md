@@ -1,12 +1,12 @@
 # BetterLucenaCity
 
-![Better Lucena City](public/better-lucena-city-branding.png)
+![Better Lucena City](assets/better-lucena-city-branding.png)
 
 **Transparent. Accessible. Para sa mamamayan.**
 
 BetterLucenaCity is a community-driven platform that makes Lucena City's government information and public services more accessible, transparent, and easy to navigate.
 
-Non-partisan. Facts-first. Built in the spirit of *bayanihan*.
+Non-partisan. Facts-first. Built in the spirit of _bayanihan_.
 
 ## Table of Contents
 
@@ -22,8 +22,8 @@ Non-partisan. Facts-first. Built in the spirit of *bayanihan*.
 - [License](#license)
 
 ## Logo Development
+
 [The Logo is developed with figma](https://www.figma.com/design/Y3hn9jY0V5M7VaGOIE3QWO/Better-Lucena-City-Logo?node-id=0-1&m=dev&t=ztF4642Hx8EHXm4b-1)
- 
 
 ## Features
 
@@ -60,20 +60,20 @@ The application uses Supabase (PostgreSQL) to store contributor profiles. The sc
 
 ### `users` table
 
-| Column | Type | Constraints / Notes |
-|--------|------|---------------------|
-| `id` | `uuid` | Primary key, FK → `auth.users(id)` ON DELETE CASCADE |
-| `email` | `varchar` | Unique, NOT NULL |
-| `first_name` | `varchar` | — |
-| `last_name` | `varchar` | — |
-| `username` | `varchar` | Unique, NOT NULL |
-| `avatar_url` | `text` | — |
-| `user_type` | `user_type` (enum) | Nullable until role requested |
-| `approved` | `boolean` | Default `false` — pending until Maintainer/Head Maintainer approves |
-| `restricted` | `boolean` | Default `false` — when `true`, `CheckPermission()` denies all permissions |
-| `show_contributor` | `boolean` | Default `false` — opt-in to public `/contributors` listing |
-| `show_picture` | `boolean` | Default `false` — opt-in to show avatar publicly |
-| `date_added` | `timestamptz` | Default `now()` |
+| Column             | Type               | Constraints / Notes                                                       |
+| ------------------ | ------------------ | ------------------------------------------------------------------------- |
+| `id`               | `uuid`             | Primary key, FK → `auth.users(id)` ON DELETE CASCADE                      |
+| `email`            | `varchar`          | Unique, NOT NULL                                                          |
+| `first_name`       | `varchar`          | —                                                                         |
+| `last_name`        | `varchar`          | —                                                                         |
+| `username`         | `varchar`          | Unique, NOT NULL                                                          |
+| `avatar_url`       | `text`             | —                                                                         |
+| `user_type`        | `user_type` (enum) | Nullable until role requested                                             |
+| `approved`         | `boolean`          | Default `false` — pending until Maintainer/Head Maintainer approves       |
+| `restricted`       | `boolean`          | Default `false` — when `true`, `CheckPermission()` denies all permissions |
+| `show_contributor` | `boolean`          | Default `false` — opt-in to public `/contributors` listing                |
+| `show_picture`     | `boolean`          | Default `false` — opt-in to show avatar publicly                          |
+| `date_added`       | `timestamptz`      | Default `now()`                                                           |
 
 ### `user_type` enum
 
@@ -160,26 +160,26 @@ erDiagram
 
 - **Application-level permission** (`src/lib/roles.ts:CheckPermission`): denies if `restricted = true` or `approved != true`, then maps `user_type` to permissions:
 
-  | user_type | permissions |
-  |-----------|-------------|
-  | Head Maintainer | `ALL` |
-  | Maintainer | `maintainer`, `contribute`, `discussion`, `report` |
-  | Data Collaborator | `contribute`, `discussion`, `report` |
-  | Data Validator | `discussion`, `report`, `validate` |
-  | Tester | `contribute`, `discussion`, `report`, `validate` |
+  | user_type         | permissions                                        |
+  | ----------------- | -------------------------------------------------- |
+  | Head Maintainer   | `ALL`                                              |
+  | Maintainer        | `maintainer`, `contribute`, `discussion`, `report` |
+  | Data Collaborator | `contribute`, `discussion`, `report`               |
+  | Data Validator    | `discussion`, `report`, `validate`                 |
+  | Tester            | `contribute`, `discussion`, `report`, `validate`   |
 
 ### User Management Policy (Admin vs Maintainer)
 
-| Capability | Head Maintainer (`/admin`) | Maintainer (`/maintainer`) |
-|------------|----------------------------|----------------------------|
-| View pending | ✅ via `/api/admin/pending` + `/admin` | ✅ via same |
-| Search users (email/username) | ✅ `GET /api/admin/users?q=` | ✅ `GET /api/maintainer/users?q=` (Head Maintainers hidden) |
-| Restrict user | ✅ `POST /api/admin/restrict` with confirm modal | ✅ `POST /api/maintainer/restrict` (only `restricted:true`) with confirm modal |
-| Unrestrict user | ✅ `POST /api/admin/restrict` (`restricted:false`) | ❌ blocked — 403, message “Contact a Head Maintainer” |
-| Change role (Tester→Maintainer etc.) | ✅ `POST /api/admin/change-role` — allowed `Maintainer`, `Data Collaborator`, `Data Validator`, `Tester` (Head Maintainer protected) with UI dropdown | ❌ no UI |
-| Restrict Head Maintainer | ✅ allowed (with caution) | ❌ blocked by API + DB trigger |
-| Self-restrict / self-role-change | ❌ blocked | ❌ blocked |
-| Verification | Modal with target card + amber warning + Cancel/Confirm, re-checked server-side + DB trigger | Same |
+| Capability                           | Head Maintainer (`/admin`)                                                                                                                            | Maintainer (`/maintainer`)                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| View pending                         | ✅ via `/api/admin/pending` + `/admin`                                                                                                                | ✅ via same                                                                    |
+| Search users (email/username)        | ✅ `GET /api/admin/users?q=`                                                                                                                          | ✅ `GET /api/maintainer/users?q=` (Head Maintainers hidden)                    |
+| Restrict user                        | ✅ `POST /api/admin/restrict` with confirm modal                                                                                                      | ✅ `POST /api/maintainer/restrict` (only `restricted:true`) with confirm modal |
+| Unrestrict user                      | ✅ `POST /api/admin/restrict` (`restricted:false`)                                                                                                    | ❌ blocked — 403, message “Contact a Head Maintainer”                          |
+| Change role (Tester→Maintainer etc.) | ✅ `POST /api/admin/change-role` — allowed `Maintainer`, `Data Collaborator`, `Data Validator`, `Tester` (Head Maintainer protected) with UI dropdown | ❌ no UI                                                                       |
+| Restrict Head Maintainer             | ✅ allowed (with caution)                                                                                                                             | ❌ blocked by API + DB trigger                                                 |
+| Self-restrict / self-role-change     | ❌ blocked                                                                                                                                            | ❌ blocked                                                                     |
+| Verification                         | Modal with target card + amber warning + Cancel/Confirm, re-checked server-side + DB trigger                                                          | Same                                                                           |
 
 ### Navigation Structure
 
@@ -211,13 +211,13 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
-| Variable | Scope | Purpose |
-|----------|-------|---------|
-| `NEXT_SUPABASE_PROJECT_URL` | Server | Supabase project URL for server-side client |
-| `NEXT_SUPABASE_PASSWORD` | Server | Database / service role password for server-side access |
-| `NEXT_SUPABASE_PUBLISHABLE_KEY` | Server | Supabase publishable key for server-side client |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public | Supabase project URL exposed to the browser |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase anon key exposed to the browser (safe by RLS) |
+| Variable                        | Scope  | Purpose                                                 |
+| ------------------------------- | ------ | ------------------------------------------------------- |
+| `NEXT_SUPABASE_PROJECT_URL`     | Server | Supabase project URL for server-side client             |
+| `NEXT_SUPABASE_PASSWORD`        | Server | Database / service role password for server-side access |
+| `NEXT_SUPABASE_PUBLISHABLE_KEY` | Server | Supabase publishable key for server-side client         |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Public | Supabase project URL exposed to the browser             |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase anon key exposed to the browser (safe by RLS)  |
 
 > **Note:** The `NEXT_PUBLIC_*` values are embedded in the client bundle and must remain safe to expose. Keep all data protected with Row Level Security (RLS) — see [Database Schema](#database-schema).
 
@@ -302,10 +302,10 @@ npm run gh-test # eslint + next build (run before pushing)
 
 External data is proxied through our own route handlers with attribution included:
 
-| Feed | Source |
-|------|--------|
-| Weather | Open-Meteo |
-| Earthquakes | earthquakeapi.forestparty223 |
+| Feed                    | Source                                  |
+| ----------------------- | --------------------------------------- |
+| Weather                 | Open-Meteo                              |
+| Earthquakes             | earthquakeapi.forestparty223            |
 | Infrastructure projects | DPWH Infrastructure Transparency Portal |
 
 Official service details, hotline numbers, and records are verified before publishing. Placeholders are clearly marked when verified values are unavailable — never invent government data.
